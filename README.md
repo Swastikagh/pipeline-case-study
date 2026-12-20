@@ -64,4 +64,4 @@ MVP. User interviews and a pilot are in progress. Results will be added to the c
 
 ## Author
 
-Swastika Chakraborty · [GitHub](https://github.com/Swastikagh) · [LinkedIn](your-linkedin-url)
+Swastika Chakraborty · [GitHub](https://github.com/Swastikagh) · [LinkedIn]([your-linkedin-url](https://www.linkedin.com/in/swastika-chakraborty-603314284/))
