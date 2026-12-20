@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipeline — Job Search Tracker</title>
+<meta name="claude:search" content="Pipeline is a colourful job application tracker for students and fresh graduates. Drag application cards between colour-coded stages on a kanban board, log follow-ups, search and filter by source, and see live charts of where applications stand and which channel gets the best reply rate. Similar to a Trello board built for job hunting.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5fb;--sf:#fff;--tx:#16203a;--mu:#667290;--ln:#e1e6f2;--ac:#3b5bdb;--on:#fff;--hd:#1f2a6b;--wn:#a34a00;--wb:#fff1db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1426;--sf:#18203a;--tx:#e8ecf8;--mu:#98a3c2;--ln:#2a3556;--ac:#8ea2ff;--on:#10173a;--hd:#141c4d;--wn:#ffb766;--wb:#3b2a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--sf:#18203a;--tx:#e8ecf8;--mu:#98a3c2;--ln:#2a3556;--ac:#8ea2ff;--on:#10173a;--hd:#141c4d;--wn:#ffb766;--wb:#3b2a14;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header{background:var(--hd);color:#fff}
+header .w{padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.tag{margin:4px 0 18px;color:#c3cbf2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:rgba(255,255,255,.09);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c)}
+.tile b{display:block;font-size:28px;line-height:1.1}
+.tile span{font-size:12.5px;color:#c3cbf2}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin:18px 0 14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:0}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);padding:8px 12px}
+button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.bar-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar-t input{flex:1;min-width:200px}
+.fc{border-radius:99px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.fc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--mu))}
+.fc.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.ins h3{margin:0 0 10px;font-size:14px}
+.seg{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--ln)}
+.seg i{transition:flex .4s}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12.5px;color:var(--mu)}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.br{display:grid;grid-template-columns:84px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.tr{height:10px;background:var(--ln);border-radius:99px;overflow:hidden}
+.fl{height:100%;width:0;border-radius:99px;background:var(--c);transition:width .6s ease}
+.best{font-size:11.5px;font-weight:600;color:#0b7a5a;background:#d9f5ea;border-radius:99px;padding:0 7px;margin-left:4px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.col{background:color-mix(in srgb,var(--c) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--c) 22%,var(--ln));border-top:3px solid var(--c);border-radius:12px;padding:10px;min-height:110px;transition:box-shadow .15s,background .15s}
+.col.over{background:color-mix(in srgb,var(--c) 18%,var(--sf));box-shadow:0 0 0 2px var(--c)}
+.col h2{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:0 0 10px}
+.ct{background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--tx));border-radius:99px;padding:0 9px;font-size:12px}
+.hint{border:1px dashed var(--ln);border-radius:8px;padding:12px;text-align:center;color:var(--mu);font-size:12.5px}
+.app{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab;box-shadow:0 1px 2px rgba(20,32,58,.06);transition:transform .12s,box-shadow .12s}
+.app:hover{box-shadow:0 4px 14px rgba(20,32,58,.14);transform:translateY(-1px)}
+.app.drag{opacity:.45}
+.app.due{border-left:4px solid #f59f00}
+.top{display:flex;justify-content:space-between;gap:6px}
+.x{border:0;background:none;color:var(--mu);padding:0 4px}
+.role{color:var(--mu);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mu)}
+.chip{font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--tx))}
+.fu{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;background:var(--wb);color:var(--wn);border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:600}
+.fu button{background:var(--wn);color:var(--wb);border:0;border-radius:6px;padding:3px 8px;font-size:12px}
+.nb{margin-top:8px}
+.nb textarea{width:100%;resize:vertical}
+.row{display:flex;gap:6px;margin-top:8px}
+.row select{flex:1;padding:5px 6px;font-size:13px}
+.row button{padding:5px 10px;font-size:13px}
+.empty{text-align:center;color:var(--mu);padding:32px}
+.empty button{margin-top:10px}
+.foot{margin-top:22px;color:var(--mu);font-size:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#toasts{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.toast{animation:up .2s;background:#1b2447;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:14px;align-items:center;pointer-events:auto;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast button{background:none;border:0;color:#9fb2ff;font-weight:600;padding:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="24" height="5" rx="2.5" fill="#7c95ff"/><rect x="3" y="12.5" width="17" height="5" rx="2.5" fill="#b58cff"/><rect x="3" y="21" width="10" height="5" rx="2.5" fill="#3fd6a8"/></svg><h1>Pipeline</h1></div>
+<p class="tag">Know which channel replies. Never miss a follow-up. Your data stays in this browser.</p>
+<div class="tiles">
+<div class="tile" style="--c:#7c95ff"><b id="s0">0</b><span>Applications</span></div>
+<div class="tile" style="--c:#b58cff"><b id="s1">0</b><span>Got a reply</span></div>
+<div class="tile" style="--c:#3fd6a8"><b id="s2">0%</b><span>Reply rate</span></div>
+<div class="tile" style="--c:#ffb84d"><b id="s3">0</b><span>Need follow-up</span></div>
+</div>
+</div></header>
+<div class="w">
+<form class="card add" id="f">
+<label>Company<input name="co" required placeholder="Company name"></label>
+<label>Role<input name="role" placeholder="e.g. Data Analyst"></label>
+<label>Source<select name="src" id="src"></select></label>
+<label>Date applied<input name="d" type="date" required></label>
+<button class="p" type="submit">Add application</button>
+</form>
+<div class="bar-t"><input id="q" type="search" placeholder="Search company or role" aria-label="Search applications"><span id="chips" style="display:contents"></span></div>
+<div id="ins" class="ins"></div>
+<div id="board" class="board"></div>
+<div class="foot">
+<button id="ex" type="button">Load examples</button>
+<button id="clr" type="button">Clear all</button>
+<span>Drag cards between stages, or use the dropdown. Examples are made up. Data is saved only in this browser.</span>
+</div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+const STAGES=[["Applied","#4c6ef5"],["Replied / OA","#9c5cf5"],["Interview","#f59f00"],["Offer","#12b886"],["Rejected","#e64980"]];
+const SOURCES=[["Cold email","#4c6ef5"],["Referral","#12b886"],["LinkedIn","#0c8599"],["Campus","#f59f00"],["Job portal","#9c5cf5"],["Other","#868e96"]];
+const sc=n=>(SOURCES.find(x=>x[0]===n)||SOURCES[5])[1];
+const KEY="pipeline:v1";
+let apps=[],q="",fs="";
+try{apps=JSON.parse(localStorage.getItem(KEY)||"[]")||[]}catch(e){apps=[]}
+const uid=()=>Math.random().toString(36).slice(2,9);
+apps.forEach(a=>{a.id=a.id||uid();a.note=a.note||"";a.fu=a.fu||0});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(apps))}catch(e){}}
+const $=id=>document.getElementById(id);
+const ago=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+const days=d=>Math.floor((Date.now()-new Date(d+"T00:00:00").getTime())/864e5);
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const isDue=a=>a.s===0&&days(a.since)>=7;
+const vis=a=>(!fs||a.src===fs)&&(!q||(a.co+" "+a.role).toLowerCase().includes(q));
+function h(t,p,...k){const e=document.createElement(t);for(const a in p||{}){if(a==="class")e.className=p[a];else if(a.slice(0,2)==="on")e.addEventListener(a.slice(2),p[a]);else e[a]=p[a]}k.flat().forEach(c=>e.append(c));return e}
+function count(el,to,suf=""){const from=+el.dataset.v||0;el.dataset.v=to;if(matchMedia("(prefers-reduced-motion:reduce)").matches||from===to){el.textContent=to+suf;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+function toast(msg,undo){const t=h("div",{class:"toast"},h("span",{},msg),undo?h("button",{onclick:()=>{undo();t.remove()}},"Undo"):"");$("toasts").append(t);setTimeout(()=>t.remove(),5000)}
+function move(a,s){if(a.s===s)return;a.s=s;a.since=ago(0);save();render();toast(s===3?"Offer from "+a.co+". Congratulations!":a.co+" moved to "+STAGES[s][0])}
+function remove(a){const i=apps.indexOf(a);apps.splice(i,1);save();render();toast("Removed "+a.co,()=>{apps.splice(i,0,a);save();render()})}
+function card(a){
+  const sel=h("select",{title:"Move to stage",onchange:e=>move(a,+e.target.value)},...STAGES.map(([n],i)=>{const o=h("option",{value:i},n);o.selected=i===a.s;return o}));
+  const note=h("textarea",{placeholder:"Contact, what you sent, next step…",rows:3,value:a.note,oninput:e=>{a.note=e.target.value;save()}});
+  const nb=h("div",{class:"nb"},note);nb.hidden=!a.note;
+  const el=h("div",{class:"app"+(isDue(a)?" due":""),draggable:true},
+    h("div",{class:"top"},h("b",{},a.co),h("button",{class:"x",title:"Remove",onclick:()=>remove(a)},"✕")),
+    a.role?h("div",{class:"role"},a.role):"",
+    h("div",{class:"meta"},h("span",{class:"chip",style:"--c:"+sc(a.src)},a.src),h("span",{},fmt(a.d)+" · "+days(a.since)+"d in stage")),
+    isDue(a)?h("div",{class:"fu"},h("span",{},"Follow up now"),h("button",{onclick:()=>{a.since=ago(0);a.fu++;save();render();toast("Follow-up logged for "+a.co)}},"Mark followed up")):"",
+    nb,
+    h("div",{class:"row"},sel,h("button",{title:"Notes",onclick:()=>{nb.hidden=!nb.hidden;if(!nb.hidden)note.focus()}},"Notes")));
+  el.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",a.id);e.dataTransfer.effectAllowed="move";el.classList.add("drag")});
+  el.addEventListener("dragend",()=>el.classList.remove("drag"));
+  return el;
+}
+function render(){
+  const rep=apps.filter(a=>a.s>0).length;
+  count($("s0"),apps.length);count($("s1"),rep);count($("s2"),apps.length?Math.round(rep/apps.length*100):0,"%");count($("s3"),apps.filter(isDue).length);
+  const used=SOURCES.filter(([n])=>apps.some(a=>a.src===n));
+  $("chips").textContent="";
+  $("chips").append(...[["All",""],...used.map(([n,c])=>[n,n,c])].map(([l,v,c])=>h("button",{class:"fc"+(fs===v?" on":""),style:c?"--c:"+c:"",onclick:()=>{fs=v;render()}},l)));
+  const ins=$("ins");ins.textContent="";
+  if(apps.length){
+    const rows=used.map(([n,c])=>{const g=apps.filter(a=>a.src===n);return{n,c,t:g.length,x:g.filter(a=>a.s>0).length}});
+    const best=rows.filter(o=>o.t>=3).sort((a,b)=>b.x/b.t-a.x/a.t)[0];
+    ins.append(
+      h("div",{class:"card"},h("h3",{},"Where your applications stand"),
+        h("div",{class:"seg"},...STAGES.map(([n,c],i)=>{const k=apps.filter(a=>a.s===i).length;return k?h("i",{style:"flex:"+k+";background:"+c,title:n+": "+k}):""})),
+        h("div",{class:"lg"},...STAGES.map(([n,c],i)=>h("span",{},h("i",{style:"--c:"+c}),n+" "+apps.filter(a=>a.s===i).length)))),
+      h("div",{class:"card"},h("h3",{},"Reply rate by source"),
+        ...rows.map(o=>{const fl=h("div",{class:"fl",style:"--c:"+o.c});requestAnimationFrame(()=>requestAnimationFrame(()=>fl.style.width=Math.round(o.x/o.t*100)+"%"));
+          return h("div",{class:"br"},h("span",{},o.n,best&&best.n===o.n?h("span",{class:"best"},"Best"):""),h("div",{class:"tr"},fl),h("span",{},o.x+"/"+o.t+" · "+Math.round(o.x/o.t*100)+"%"))}),
+        h("p",{style:"margin:8px 0 0;font-size:12px;color:var(--mu)"},best?"Any stage past Applied counts as a reply.":"Add 3 applications from one source to see your best channel.")));
+  }
+  const b=$("board");b.textContent="";
+  if(!apps.length){b.style.display="block";b.append(h("div",{class:"card empty"},"No applications yet. Add your first one above, or see how Pipeline works with sample data.",h("br"),h("button",{class:"p",onclick:loadEx},"Load examples")));return}
+  b.style.display="";
+  STAGES.forEach(([n,c],i)=>{
+    const g=apps.filter(a=>a.s===i&&vis(a));
+    const col=h("div",{class:"col",style:"--c:"+c},h("h2",{},n,h("span",{class:"ct"},String(g.length))),...g.map(card),g.length?"":h("div",{class:"hint"},"Drop a card here"));
+    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("over")});
+    col.addEventListener("dragleave",e=>{if(!col.contains(e.relatedTarget))col.classList.remove("over")});
+    col.addEventListener("drop",e=>{e.preventDefault();const a=apps.find(x=>x.id===e.dataTransfer.getData("text/plain"));col.classList.remove("over");if(a)move(a,i)});
+    b.append(col);
+  });
+}
+const f=$("f");
+$("src").append(...SOURCES.map(([s])=>h("option",{value:s},s)));
+function setDate(){f.elements.d.defaultValue=ago(0);f.elements.d.value=ago(0)}
+setDate();
+f.addEventListener("submit",e=>{
+  e.preventDefault();const d=new FormData(f),co=d.get("co").trim();
+  apps.unshift({id:uid(),co,role:d.get("role").trim(),src:d.get("src"),d:d.get("d"),s:0,since:d.get("d"),note:"",fu:0});
+  save();f.reset();setDate();render();toast("Added "+co);f.elements.co.focus();
+});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+function loadEx(){
+  [["Northwind Labs","Data Analyst Intern","Cold email",12,0],["Brightpath","Product Analyst","Cold email",9,0],["Kestrel AI","ML Engineer","Referral",15,2],["Orbit Pay","APM","LinkedIn",8,1],["Lumen Retail","Business Analyst","Job portal",20,4],["Juniper Systems","SDE","Campus",5,0],["Tidal Health","Data Scientist","Referral",14,1],["Foxglove","Product Intern","Cold email",10,4]]
+    .forEach(([co,role,src,n,s])=>apps.push({id:uid(),co,role,src,d:ago(n),s,since:ago(n),note:"",fu:0}));
+  save();render();
+}
+$("ex").addEventListener("click",loadEx);
+const clr=$("clr");let armed=false;
+clr.addEventListener("click",()=>{
+  if(!armed){armed=true;clr.textContent="Click again to clear everything";setTimeout(()=>{armed=false;clr.textContent="Clear all"},4000);return}
+  apps=[];save();armed=false;clr.textContent="Clear all";render();
+});
+render();
+</script>
+</body>
+</html>
