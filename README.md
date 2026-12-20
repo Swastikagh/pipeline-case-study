@@ -2,16 +2,16 @@
 
 Pipeline helps fresh graduates see which job-search channel actually gets replies. Log each application, get a follow-up flag when one goes quiet, and compare reply rates across cold email, referrals, LinkedIn, campus and job portals.
 
-**Live product:** [(https://swastika-jobseekerpipeline.netlify.app/app/)]
+**Live product:** (https://swastika-jobseekerpipeline.netlify.app/app/)
 
 
-**Product case study:** [https://swastika-pipeline-case-study.netlify.app)] 
+**Product case study:** (https://swastika-pipeline-case-study.netlify.app)
 
 ![Pipeline screenshot]
-(<img width="1897" height="870" alt="Screenshot (72)" src="https://github.com/user-attachments/assets/60080195-fb5f-46cd-a1f1-6d483b4da155" />
-) 
-(<img width="1895" height="874" alt="Screenshot (73)" src="https://github.com/user-attachments/assets/f0fb897d-3c45-41da-b758-cc7e531aadb8" />
-)
+<img width="1897" height="870" alt="Screenshot (72)" src="https://github.com/user-attachments/assets/60080195-fb5f-46cd-a1f1-6d483b4da155" />
+
+<img width="1895" height="874" alt="Screenshot (73)" src="https://github.com/user-attachments/assets/f0fb897d-3c45-41da-b758-cc7e531aadb8" />
+
 
 ## Why I built it
 
